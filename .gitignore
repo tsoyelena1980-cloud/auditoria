@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+dist
+coverage
+.env
+.env.local
+*.tsbuildinfo
+.media-src
+.pgdata
+.pg-local.log
+next-env.d.ts
+.DS_Store
+*.log
+~$*
