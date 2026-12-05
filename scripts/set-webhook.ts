@@ -1,4 +1,5 @@
 async function main() {
+  process.loadEnvFile();
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
   const url = `${process.env.APP_URL}/api/telegram/webhook`;

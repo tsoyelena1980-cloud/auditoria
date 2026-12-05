@@ -5,11 +5,13 @@ dist
 coverage
 .env
 .env.local
+.env*.local
 *.tsbuildinfo
 .media-src
 .pgdata
 .pg-local.log
 next-env.d.ts
 .DS_Store
+.vercel
 *.log
 ~$*

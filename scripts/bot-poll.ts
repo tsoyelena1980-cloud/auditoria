@@ -16,6 +16,12 @@ async function main() {
       menu_button: { type: "web_app", text: "Записаться", web_app: { url: app } },
     });
   }
+  const webapp = process.env.WEBAPP_URL || "";
+  const hosted = webapp.startsWith("https://") && !/localhost|127\.0\.0\.1|trycloudflare|loca\.lt/.test(webapp);
+  if (hosted) {
+    console.log(`Бот @${me.username} принимает сообщения на сайте. Локальный приём не запущен.`);
+    return;
+  }
   await bot.api.deleteWebhook();
   console.log(`Бот @${me.username} слушает сообщения. Остановите процесс, когда закончите локальную проверку.`);
   await bot.start();

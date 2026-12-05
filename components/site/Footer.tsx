@@ -27,6 +27,9 @@ export function Footer({ contacts }: { contacts: CenterContacts }) {
         <p>
           <a href="/privacy">Политика обработки персональных данных</a>
         </p>
+        <p>
+          <a href="/admin/login">Вход администратора</a>
+        </p>
         <p>Реквизиты для договора — на первом занятии и по телефону.</p>
       </div>
     </footer>

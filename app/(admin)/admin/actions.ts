@@ -400,12 +400,13 @@ export async function loginAdmin(form: FormData) {
     secret,
     maxAge,
   });
+  const secure = process.env.NODE_ENV === "production";
   const jar = await cookies();
-  jar.set("next-auth.session-token", token, {
+  jar.set(secure ? "__Secure-next-auth.session-token" : "next-auth.session-token", token, {
     httpOnly: true,
     sameSite: "lax",
     path: "/",
-    secure: process.env.NODE_ENV === "production",
+    secure,
     maxAge,
   });
   await db.update(adminUsers).set({ lastLoginAt: new Date() }).where(eq(adminUsers.id, user.id));
